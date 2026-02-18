@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result</title>
+</head>
+<body>
+
+<h3>Enter Marks of 5 Subjects</h3>
+
+<input type="number" id="m1" placeholder="Subject 1"><br><br>
+<input type="number" id="m2" placeholder="Subject 2"><br><br>
+<input type="number" id="m3" placeholder="Subject 3"><br><br>
+<input type="number" id="m4" placeholder="Subject 4"><br><br>
+<input type="number" id="m5" placeholder="Subject 5"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+
+    let m1 = Number(document.getElementById("m1").value);
+    let m2 = Number(document.getElementById("m2").value);
+    let m3 = Number(document.getElementById("m3").value);
+    let m4 = Number(document.getElementById("m4").value);
+    let m5 = Number(document.getElementById("m5").value);
+
+    let total = m1 + m2 + m3 + m4 + m5;
+    let average = total / 5;
+    let grade;
+
+    if (average >= 90) grade = "O";
+    else if (average >= 80) grade = "A+";
+    else if (average >= 70) grade = "A";
+    else if (average >= 60) grade = "B+";
+    else if (average >= 50) grade = "B";
+    else if (average >= 35) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerText =
+        "Total: " + total +
+        " | Average: " + average +
+        " | Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
